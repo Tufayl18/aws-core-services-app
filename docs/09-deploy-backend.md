@@ -58,6 +58,12 @@ aws s3 cp s3://identity-app-uploads-td/uploads/backend.zip .
 unzip backend.zip
 rm -f backend.zip
 
+# --- OR Alternative: Clone directly from GitHub (if S3 backend.zip is not used) ---
+# dnf install -y git
+# git clone --depth 1 https://github.com/<your-username>/<your-repo>.git /tmp/aws-core
+# cp -r /tmp/aws-core/backend/* /opt/identity-app/
+# rm -rf /tmp/aws-core
+
 # Install dependencies
 npm install
 

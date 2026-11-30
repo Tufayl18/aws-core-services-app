@@ -106,6 +106,21 @@ systemctl enable --now identity-app
 
 > Make sure `uploads/backend.zip` is uploaded to S3 (`identity-app-uploads-td`) before launching instances from this template.
 
+### Alternative: Pull Backend from GitHub (Instead of S3 `backend.zip`)
+If you prefer pulling directly from your public GitHub repository (works via outbound HTTPS 443 through the NAT Gateway with no Git credentials needed), replace steps `# 1` and `# 2` in the User Data script above with:
+
+```bash
+# 1. Install Node.js, npm, and git
+dnf install -y nodejs npm git
+
+# 2. Clone GitHub repo and copy backend/ into /opt/identity-app
+git clone --depth 1 https://github.com/<your-username>/<your-repo>.git /tmp/aws-core
+mkdir -p /opt/identity-app
+cp -r /tmp/aws-core/backend/* /opt/identity-app/
+rm -rf /tmp/aws-core
+cd /opt/identity-app
+```
+
 9. Click **Create launch template**
 
 ## ✅ Done When
